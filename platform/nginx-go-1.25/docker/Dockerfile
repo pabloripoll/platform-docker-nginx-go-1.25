@@ -65,5 +65,8 @@ RUN go install github.com/air-verse/air@latest
 RUN sudo cp /home/${USER}/go/bin/air /usr/local/bin/air
 ENV PATH="${PATH}:/usr/local/go/bin:/go/bin:/home/${USER}/go/bin"
 
+# See: https://pkg.go.dev/github.com/golang-migrate/migrate/v4@v4.19.1/database
+RUN go install -tags 'postgres' github.com/golang-migrate/migrate/v4/cmd/migrate@latest
+
 # Start supervisor, which manages nginx and your Go app
 CMD ["/usr/bin/supervisord", "-c", "/etc/supervisor/supervisord.conf"]
